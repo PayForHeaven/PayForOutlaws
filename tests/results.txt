@@ -1,0 +1,48 @@
+PASS: create missing data directory, install, recognize, remove
+PASS: replace recognized private code without creating spurious backup
+PASS: backup and restore unknown original byte-for-byte
+PASS: public mode does not delete unknown file
+PASS: failed backup prevents overwrite
+PASS: failed atomic write preserves original and backup, then allows safe retry
+PASS: reject invalid code before touching files
+PASS: reject changes while game running
+PASS: reject removal while game running
+PASS: do not overwrite ambiguous existing backup
+PASS: remove recognized read-only private file
+PASS: denied delete restores the original read-only attribute
+PASS: preserve original read-only backup and restore its attributes
+PASS: denied replacement leaves original file and attributes intact
+PASS: create missing data directory, install, recognize, remove
+PASS: replace recognized private code without creating spurious backup
+PASS: backup and restore unknown original byte-for-byte
+PASS: public mode does not delete unknown file
+PASS: failed backup prevents overwrite
+PASS: failed atomic write preserves original and backup, then allows safe retry
+PASS: reject invalid code before touching files
+PASS: reject changes while game running
+PASS: reject removal while game running
+PASS: do not overwrite ambiguous existing backup
+PASS: remove recognized read-only private file
+PASS: denied delete restores the original read-only attribute
+PASS: preserve original read-only backup and restore its attributes
+PASS: denied replacement leaves original file and attributes intact
+All session-operation checks passed in both UI language modes.
+PASS: game launch uses the standard interactive shell token
+PASS: elevated shell token is refused
+PASS: missing user environment prevents unsafe fallback
+PASS: no shell available prevents unsafe fallback
+PASS: official direct widget/about:blank allowed; external navigation blocked; invitation uses fixed supplied URL
+PASS: popups suppressed; only user-initiated Discord invite opens in default browser
+PASS: remote permission requests denied
+PASS: COM handler interface dispatch and GUIDs
+PASS: browser stays hidden until matching successful navigation
+PASS: navigation error hides the black browser surface and produces a diagnostic code
+PASS: attach only the expected standard-process widget as an owned top-level window
+PASS: widget follows screen coordinates and hides on tab switch, menu, minimize or hidden owner
+PASS: standalone asInvoker WebView2 helper navigates directly to the official dark widget URL
+PASS: both installer and launcher contain the silver sidebar dragon; original Windows icon is unchanged
+PASS: GitHub footer control is permanent across page navigation
+PASS: GitHub footer URL embedded; browser DLL imported only by helper
+PASS: setup embeds exact app, widget helper, SDK loader and license
+PASS: actual app manifest requires Administrator (normal Windows UAC)
+PASS: installer remains per-user/asInvoker and embeds the exact elevated app

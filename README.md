@@ -1,107 +1,114 @@
-<div align="center">
-
-<img src="assets/PayForOutlaws.png" alt="Pay For Outlaws" width="160">
-
 # Pay For Outlaws
+**Your West. Your Rules.**  
+Version 1.4.1 · PayForHeaven / Black Dragons
 
-**Votre Ouest. Vos règles. · Your West. Your Rules.**
+Gestionnaire de sessions privées Red Dead Online (Windows x64), basé
+sur le modèle `startup.meta` fourni par Black Dragons.
 
-Gestionnaire de sessions privées pour Red Dead Online / Private session manager for Red Dead Online
+## Fonctionnalités
 
-[![Téléchargement / Download](https://img.shields.io/badge/Download-Windows%20x64-a92430?style=for-the-badge)](https://github.com/PayForHeaven/PayForOutlaws/releases/latest)
-[![GitHub](https://img.shields.io/badge/GitHub-PayForHeaven-181717?style=for-the-badge)](https://github.com/PayForHeaven)
-[![Discord](https://img.shields.io/badge/Discord-Black%20Dragons-5865F2?style=for-the-badge)](https://discord.gg/x6KA6B2geB)
+- Interface Win32 immersive avec Accueil/Jouer, Session, Profils, Réglages et Discord.
+- Menu déroulant FR/EN avec drapeaux dessinés et préférence mémorisée.
+- Accueil : titre Sessions privées / Private sessions, slogan localisé et crédits actualisés.
+- Monogramme Black Dragons argenté dans la barre latérale du launcher et de l’installateur. Icône Windows inchangée.
+- Rubrique Discord : invitation fixe `https://discord.gg/x6KA6B2geB`, copie du lien et **widget officiel Discord 350 × 500, thème dark** (aucune reconstruction des salons ou membres).
+- Widget hébergé par un compagnon WebView2 séparé, exécuté avec le jeton standard de l’utilisateur, et aligné dans la zone droite du launcher dans une fenêtre possédée (sans reparentage Chromium). Aucun objet hôte ni message web vers les opérations administrateur.
+- Le pseudo PayForHeaven reste visible sur tous les onglets et ouvre `https://github.com/PayForHeaven` dans le navigateur standard.
+- Installateur adaptatif : installation ou mise à jour, détection du launcher ouvert, état/erreurs intégrés, bouton d’ouverture explicite une fois terminé. Les profils et fichiers du jeu sont conservés.
+- Illustration western plein écran et fenêtre sans barre de titre classique.
+- Rendu GDI+ anti-crénelé, réutilisation du fond réel sous les contrôles,
+  navigation sans contour de focus parasite (focus clavier maintenu).
+- Installation portable ou installateur par utilisateur.
+- Détection et sélection manuelle de RDR2 : Steam, Epic, Rockstar.
+- Codes de session alphanumériques, génération cryptographique et copie.
+- Écriture atomique du modèle, avec sauvegarde des fichiers inconnus.
+- Retour au mode d'origine, contrôle de jeu en cours d'exécution.
+- Traitement de la lecture seule. Manifeste Windows requireAdministrator pour le launcher.
+- Le jeu est démarré, si possible, à partir du jeton non élevé du bureau interactif ; aucun démarrage élevé forcé.
+- Jusqu'à douze profils locaux, lancement de RDR2 et icône de marque.
 
-[Français](#français) · [English](#english)
+## Sources
 
-<img src="assets/frontier-background.png" alt="Pay For Outlaws — western landscape" width="850">
+- `app.c` : programme, installateur et logique de session.
+- `widget_host.c` : hôte WebView2 standard, charge directement l’URL officielle du widget, avec état de chargement et code d’erreur.
+- `discord_dock.h` : lancement du compagnon via jeton standard et association de sa fenêtre possédée par PID et synchronisation de sa position/visibilité.
+- `third_party/webview2/` : WebView2Loader.dll x64 officiel (Microsoft.Web.WebView2 1.0.2903.40, licence incluse).
+- `win.h` / `imports.json` : interfaces Win32 et imports système.
+- `assets/startup.template` : contenu fourni, sans code de session.
+- `assets/PayForOutlaws.ico` : icône Windows 16–256 px.
+- `assets/PayForOutlaws.png` : emblème western validé.
+- `assets/sidebar-dragon.ico` : monogramme fourni, réservé à la barre latérale du launcher.
+- `assets/frontier-background.png` : illustration western générée pour le projet.
+- `assets/frontier-background.bgr` : fond BGR 1032 × 672 prêt à afficher.
+- `tools/build.py` : compilation et empaquetage PE x64.
+- `tests/core_test.c` : tests de la logique de session avec API simulées.
+- `tests/widget_host_test.c` : tests de la navigation autorisée, popups, permissions et succès/échec du widget.
+- `tests/widget_dock_test.c` : tests de la position et de la visibilité de la fenêtre possédée.
 
-</div>
+## Compilation reproductible
 
-## Français
-
-**Pay For Outlaws** est un launcher Windows indépendant, développé pour simplifier la configuration de sessions privées entre amis dans Red Dead Online à l'aide d'un fichier `startup.meta`.
-
-### Fonctionnalités
-
-- Installation et restauration du mode d'origine depuis une interface graphique western.
-- Détection du dossier de Red Dead Redemption 2 (Steam, Epic Games et Rockstar), avec sélection manuelle.
-- Codes de session personnalisés, génération automatique et copie.
-- Jusqu'à 12 profils favoris enregistrés localement.
-- Sauvegarde des fichiers inconnus et protection contre les modifications pendant que le jeu est lancé.
-- Lancement du jeu depuis le launcher, lorsque la configuration le permet.
-- Interface disponible en français et anglais.
-- Espace Discord Black Dragons avec widget officiel.
-- Installateur et mode portable Windows x64.
-
-### Installation
-
-1. Ouvrir les [Releases GitHub](https://github.com/PayForHeaven/PayForOutlaws/releases/latest).
-2. Télécharger l'archive Windows dans **Assets**, puis l'extraire.
-3. Exécuter `PayForOutlaws-Setup.exe` et suivre l'installation.
-4. Ouvrir Pay For Outlaws, accepter la demande UAC de Windows et vérifier le dossier du jeu.
-5. Fermer RDR2 avant d'installer ou de retirer le mode privé. Partager le même code de session avec les amis concernés, puis relancer le jeu.
-
-Pour le mode portable, garder `PayForOutlaws.exe`, `PayForOutlaws-Widget.exe` et `WebView2Loader.dll` dans le même dossier. L'intégration Discord nécessite le Runtime Microsoft Edge WebView2 Evergreen ; le bouton d'ouverture dans le navigateur reste disponible.
-
-### Important
-
-- Modificateur non officiel, sans affiliation avec Rockstar Games. Certaines activités peuvent être indisponibles et aucun risque de sanction ne peut être exclu.
-- Les exécutables ne sont pas signés Authenticode ; Windows peut afficher un avertissement. Téléchargez uniquement depuis la Release de ce dépôt et vérifiez les sommes de contrôle.
-- Ces versions ont été vérifiées par des tests automatisés hors ligne ; les usages réels de RDO et les environnements Windows peuvent varier.
-- Ne publiez pas votre code de session. Le modèle public ne contient pas le code privé d'origine.
-
-## English
-
-**Pay For Outlaws** is an independent Windows launcher that helps friends configure private Red Dead Online sessions through a `startup.meta` file.
-
-### Features
-
-- Install private-session mode and restore the original mode from a western-themed graphical interface.
-- Detect the Red Dead Redemption 2 installation (Steam, Epic Games and Rockstar), or select it manually.
-- Create, generate and copy custom session codes.
-- Save up to 12 local profiles.
-- Back up unrecognized files and prevent changes while the game is running.
-- Launch the game from the launcher when supported by the configuration.
-- French and English interface.
-- Black Dragons Discord section with the official widget.
-- Windows x64 installer and portable mode.
-
-### Installation
-
-1. Open the [latest GitHub release](https://github.com/PayForHeaven/PayForOutlaws/releases/latest).
-2. Download the Windows archive under **Assets**, then extract it.
-3. Run `PayForOutlaws-Setup.exe` and follow the installer.
-4. Open Pay For Outlaws, approve Windows UAC and check your game folder.
-5. Close RDR2 before installing or removing private-session mode. Share the same session code with the intended friends, then restart the game.
-
-Portable mode requires `PayForOutlaws.exe`, `PayForOutlaws-Widget.exe` and `WebView2Loader.dll` in the same folder. The embedded Discord widget requires the Microsoft Edge WebView2 Evergreen Runtime; an external browser option is available.
-
-### Important
-
-- Unofficial modification, not affiliated with Rockstar Games. Some activities may be unavailable, and sanctions cannot be ruled out.
-- Binaries are not Authenticode-signed; Windows may display a warning. Download only from this repository's release and verify the checksums.
-- Automated offline tests do not guarantee real-world RDO or Windows compatibility.
-- Do not publish your private session code. The public template does not contain the original private code.
-
-## Build / Compilation
-
-Native Win32 C · Windows x64 target · Linux x86-64 or WSL build host.
-
-Requires GCC, GNU binutils and Python 3.
+Le programme est en C natif Win32. Le build requiert Linux x86-64
+(ou WSL) avec GCC, GNU binutils et Python 3. Aucun SDK Windows,
+runtime .NET ni module Python tiers n'est requis.
 
 ```bash
 python3 tools/build.py --out ./release
+```
+
+Le script compile le code avec l'ABI Microsoft x64 et assemble les
+images PE32+ avec les imports, l'icône multi-résolutions, les
+métadonnées de version et le manifeste Windows. L'installeur embarque
+exactement le binaire portable produit par ce même build.
+
+### Tests
+
+```bash
 bash tests/run.sh
 python3 tests/verify_pe.py ./release
 ```
 
-See [technical documentation / documentation technique](docs/BUILD.md) and [test results / résultats des tests](tests/results.txt).
+Les tests appellent les fonctions de session de production avec des
+simulations du système de fichiers et des API Windows. Ils vérifient
+la création du dossier data, la conservation de la structure originale,
+la reconnaissance du code, le remplacement privé, la restauration à
+l'identique et les protections en cas d'erreurs. Ils contrôlent aussi
+le refus d'utiliser un jeton élevé pour lancer le jeu. Le vérificateur
+PE lit les manifestes réellement embarqués par les deux exécutables.
+Les tests du widget valident les règles de navigation et de permissions
+avec des objets COM simulés. Le vérificateur PE valide le manifeste non élevé
+du compagnon, la présence de l’URL officielle et du lien GitHub ; les deux groupes d’icônes sont vérifiés dans chaque exécutable.
+Le widget Discord doit être activé sur le serveur et joignable depuis le PC. En cas d’échec, la vue affiche un code de diagnostic au lieu d’un panneau noir.
+Pour l’affichage intégré, le Runtime Microsoft Edge WebView2 Evergreen
+doit être installé (déjà présent sur la plupart des Windows 10/11).
+Le chargeur officiel est inclus ; si le Runtime manque ou que le docking
+échoue, le bouton d’ouverture du widget officiel dans le navigateur reste disponible.
 
-## License / Licence
+Pour le mode portable, garder PayForOutlaws.exe, PayForOutlaws-Widget.exe et
+WebView2Loader.dll dans le même dossier. L’installateur est autonome et
+intègre tous ces fichiers ainsi que la licence du chargeur.
 
-Original code: [MIT](LICENSE). The supplied `startup.template` and Black Dragons visual assets are not automatically covered by this license. Microsoft WebView2 Loader retains its [own license](third_party/webview2/LICENSE.txt). Red Dead Redemption 2 and Red Dead Online belong to their respective rights holders.
+**Limites de validation :** ces tests ne remplacent pas un test réel
+du chargeur Windows, de l'interface graphique, des raccourcis, de l’intégration graphique WebView2, de la
+détection des boutiques et de l'accès à une session RDO. Les binaires
+ne sont pas signés Authenticode.
 
-**Developed by [PayForHeaven](https://github.com/PayForHeaven) · Owned by Black Dragons.**
+Lancez les premiers tests sur une copie de dossier de jeu ou une
+installation de test, puis testez sur RDR2 fermé. Avant distribution
+publique, validez à deux joueurs, avec le même code, puis avec deux
+codes différents. Enfin, testez la restauration du mode d'origine.
 
-[Join the community / Rejoindre la communauté](https://discord.gg/x6KA6B2geB)
+## Licence
+
+Le code original du projet est proposé sous licence MIT (voir
+`LICENSE`). Le modèle de fichier et l'emblème fournis ne sont pas
+couverts automatiquement par cette licence. Aucun lien officiel
+avec Rockstar Games.
+
+## Droits administrateur
+
+Le launcher embarque le manifeste `requireAdministrator`. Windows
+demande normalement l'accord UAC à l'ouverture ; il ne s'agit pas d'un
+contournement de ce mécanisme. L'installeur conserve `asInvoker` pour
+rester installé dans le profil Windows courant. Le lancement du jeu
+tente d'utiliser le jeton standard de l'utilisateur du bureau ; si
+Windows refuse, il faut ouvrir RDR2 depuis sa plateforme habituelle.
